@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package mycppproject.proto;
+
+message BuildInfo {
+  string app_name = 1;
+  string version = 2;
+  string build_type = 3;
+}

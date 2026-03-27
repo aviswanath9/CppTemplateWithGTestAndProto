@@ -1,0 +1,119 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CMake Configure",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "-S",
+        ".",
+        "-B",
+        "build/${input:buildType}",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=${input:buildType}"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "silent",
+        "focus": false,
+        "panel": "shared"
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "CMake Build",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "build/${input:buildType}"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "silent",
+        "focus": false,
+        "panel": "shared"
+      },
+      "problemMatcher": "$gcc",
+      "dependsOn": "CMake Configure"
+    },
+    {
+      "label": "CMake Build Debug",
+      "type": "shell",
+      "command": "./build-debug.sh",
+      "args": [
+        "gcc"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "silent",
+        "focus": false,
+        "panel": "shared"
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "CMake Build Release",
+      "type": "shell",
+      "command": "./build-release.sh",
+      "args": [
+        "gcc"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "silent",
+        "focus": false,
+        "panel": "shared"
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Static Analysis",
+      "type": "shell",
+      "command": "./run-static-analysis.sh",
+      "args": [
+        "gcc"
+      ],
+      "group": "test",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "CMake Clean",
+      "type": "shell",
+      "command": "rm",
+      "args": [
+        "-rf",
+        "build/Debug",
+        "build/Release"
+      ],
+      "group": "build"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "buildType",
+      "description": "Choose build type",
+      "default": "Debug",
+      "type": "pickString",
+      "options": [
+        "Debug",
+        "Release"
+      ]
+    }
+  ]
+}

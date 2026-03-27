@@ -1,0 +1,13 @@
+Checks: >
+  bugprone-*,
+  clang-analyzer-*,
+  cppcoreguidelines-*,
+  modernize-*,
+  performance-*,
+  readability-*,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-owning-memory,
+  -readability-magic-numbers
+WarningsAsErrors: ''
+HeaderFilterRegex: '^(src|lib|tests)/'
+FormatStyle: file
