@@ -1,11 +1,25 @@
 # CppTemplateWithGTestAndProto
 
-This is a standalone C++17 CMake project that vendors GoogleTest, Protobuf, and
-Abseil directly in the repository.
+This is a standalone C++17 CMake project that uses Git submodules for
+GoogleTest, Protobuf, and Abseil.
 
 The project does not depend on a system-installed `protoc` or Protobuf package.
 The Protobuf compiler and libraries are built from `third_party/` as part of
 the normal project build.
+
+## Clone
+
+Clone with submodules:
+
+```bash
+git clone --recursive <repo-url>
+```
+
+If you already cloned the repository without submodules:
+
+```bash
+git submodule update --init --recursive
+```
 
 ## Build Essentials
 
