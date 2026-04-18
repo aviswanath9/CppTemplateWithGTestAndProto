@@ -6,6 +6,7 @@
     "editor.formatOnSave": true
   },
   "editor.defaultFormatter": "ms-vscode.cpptools",
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/build/Debug/compile_commands.json",
   "C_Cpp.formatting": "clangFormat",
   "C_Cpp.clang_format_style": "file"
 }

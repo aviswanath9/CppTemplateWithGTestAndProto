@@ -78,6 +78,18 @@ Release build with GCC:
 ./build-release.sh gcc
 ```
 
+Run the application with GCC debug defaults:
+
+```bash
+./run-app.sh
+```
+
+Run the release build or pass application arguments through:
+
+```bash
+./run-app.sh gcc Release -- --version
+```
+
 Generate protobuf sources only:
 
 ```bash
